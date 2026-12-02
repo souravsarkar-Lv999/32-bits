@@ -19,7 +19,7 @@ module phase3_tb;
     logic        btn_right;
     logic [5:0]  video_x;
     logic [4:0]  video_y;
-    logic        pixel_color;
+    logic [1:0]  pixel_color;
 
     logic [31:0] debug_pc;
     logic [31:0] debug_instr;
@@ -106,7 +106,7 @@ module phase3_tb;
         video_x = 6'd0;
         video_y = 5'd0;
         #5;
-        if (pixel_color !== 1'b1) begin
+        if (pixel_color !== 2'd1) begin
             $display("[FAIL] Screen pixel (0,0): Expected White (1), got %0d", pixel_color);
             errors++;
         end else begin
@@ -117,7 +117,7 @@ module phase3_tb;
         video_x = 6'd5;
         video_y = 5'd5;
         #5;
-        if (pixel_color !== 1'b1) begin
+        if (pixel_color !== 2'd1) begin
             $display("[FAIL] Screen pixel (5,5): Expected White (1), got %0d", pixel_color);
             errors++;
         end else begin
@@ -128,7 +128,7 @@ module phase3_tb;
         video_x = 6'd2;
         video_y = 5'd2;
         #5;
-        if (pixel_color !== 1'b0) begin
+        if (pixel_color !== 2'd0) begin
             $display("[FAIL] Screen pixel (2,2): Expected Black (0), got %0d", pixel_color);
             errors++;
         end else begin

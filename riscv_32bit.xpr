@@ -4,7 +4,7 @@
 <!-- Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.                   -->
 <!-- Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.   -->
 
-<Project Product="Vivado" Version="7" Minor="73" Path="C:/Users/Sourav/GitHub/32-bits/riscv_32bit.xpr">
+<Project Product="Vivado" Version="7" Minor="73" Path="riscv_32bit.xpr">
   <DefaultLaunch Dir="$PRUNDIR"/>
   <Configuration>
     <Option Name="Id" Val="b8606f5cfe3d408f85784d104ba6cc72"/>

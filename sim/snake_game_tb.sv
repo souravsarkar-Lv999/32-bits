@@ -22,7 +22,7 @@ module snake_game_tb;
     logic        btn_right;
     logic [5:0]  video_x;
     logic [4:0]  video_y;
-    logic        pixel_color;
+    logic [1:0]  pixel_color;
 
     logic [31:0] debug_pc;
     logic [31:0] debug_instr;
@@ -62,7 +62,9 @@ module snake_game_tb;
             for (int x = 0; x < 64; x++) begin
                 video_x = x[5:0];
                 #1;
-                if (pixel_color == 1'b1) begin
+                if (pixel_color == 2'd2) begin
+                    $write("@");
+                end else if (pixel_color == 2'd1) begin
                     $write("#");
                 end else begin
                     $write(" ");

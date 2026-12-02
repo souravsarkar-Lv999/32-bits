@@ -1,6 +1,8 @@
 import os
 import uuid
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
 def uid():
     return str(uuid.uuid4())
 
@@ -103,9 +105,10 @@ def create_schematic():
 	)
 )
 """
-    with open("pcb/riscv_retro_console.kicad_sch", "w", encoding="utf-8") as f:
+    sch_out = os.path.join(BASE_DIR, "riscv_retro_console.kicad_sch")
+    with open(sch_out, "w", encoding="utf-8") as f:
         f.write(sch_content)
-    print("Created pcb/riscv_retro_console.kicad_sch")
+    print(f"Created {sch_out}")
 
 # ==============================================================================
 # 2. GENERATE KICAD 10 PCB LAYOUT WITH 3D MODELS
@@ -414,9 +417,10 @@ def create_pcb():
 
     pcb_lines.append(')')
     
-    with open("pcb/riscv_retro_console.kicad_pcb", "w", encoding="utf-8") as f:
+    pcb_out = os.path.join(BASE_DIR, "riscv_retro_console.kicad_pcb")
+    with open(pcb_out, "w", encoding="utf-8") as f:
         f.write("\n".join(pcb_lines))
-    print("Created pcb/riscv_retro_console.kicad_pcb with complete 3D models")
+    print(f"Created {pcb_out} with complete 3D models")
 
 if __name__ == "__main__":
     create_schematic()

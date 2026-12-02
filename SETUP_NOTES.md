@@ -1,62 +1,82 @@
-# Setup & Recovery Notes (`32-bits`)
+# Setup and Build Guide
 
-Quick guide to what lives where in this repository and what to do after cloning it fresh from GitHub.
-
----
-
-## 1. Where Everything Lives
-
-- `rtl/` — SystemVerilog source files for the 32-bit RV32I RISC-V SoC (`alu.sv`, `regfile.sv`, `control_unit.sv`, `riscv_core.sv`, `ram.sv`, `framebuffer.sv`, `io_controller.sv`, `bus_interconnect.sv`, `riscv_top.sv`, `board_top.sv`).
-- `sim/` — Vivado testbenches (`live_cosim_tb.sv`, `snake_game_tb.sv`, unit testbenches) and waveform view config (`live_waves.wcfg`, `gui_auto_run.tcl`).
-- `constraints/` — Artix-7 (`xc7a35tcpg236-1`) pin constraints (`riscv_board.xdc` for physical VGA + buttons, `riscv_top.xdc` for internal SoC pins).
-- `sw/` — Bare-metal Snake game (`snake.c`, `start.s`, `linker.ld`), compiled boot image (`snake.hex`), and the Windows co-simulation screen/keyboard bridge (`pixel_monitor.cs`, `pixel_monitor.exe`).
-- `pcb/` — KiCad 10 schematic, 2-layer PCB layout, manufacturing Gerbers (`gerbers/`), BOM markdown guides (`BOM_custom_pcb.md`, `BOM_fpga_boards.md`), renders, PDFs, and generator script (`generate_pcb.py`).
-- Root files:
-  - `riscv_32bit.xpr` — Vivado project file (uses relative `$PPRDIR/rtl/...` paths; does not include `sim/live_cosim_tb.sv`).
-  - `riscv_processor.bit` — Ready-to-flash Artix-7 FPGA bitstream.
-  - `launch_game.bat` — Starts `sw/pixel_monitor.exe` and Vivado `xsim` live co-simulation together.
-  - `create_vivado_project.tcl`, `build_bitstream.tcl`, `export_schematic.tcl` — Vivado Tcl automation scripts.
-  - `GOAL.txt`, `REQUIREMENTS.md`, `SETUP_NOTES.md`, `mermaid-diagram.svg`, `schematic.pdf` — Project overview, requirements, and architecture files.
+Instructions for running and rebuilding every part of the project after cloning from GitHub.
 
 ---
 
-## 2. What Will Break on a Fresh Clone (And How to Fix It)
+## 1. Run the Live Hardware Simulation (Windows)
 
-Generated folders (`xsim.dir/`, `vivado_project/`, `*.wdb`, logs) are excluded by `.gitignore`. After cloning from GitHub, check these items before running scripts:
-
-### A. Build `xsim.dir\snake_sim_v2` Before Running `launch_game.bat`
-`launch_game.bat` tries to run `xsim.bat snake_sim_v2`, which lives inside the ignored `xsim.dir/` folder. On a fresh clone, compile the simulation snapshot once from inside `32-bits/`:
+Run `launch_game.bat` from the repository root:
 
 ```bat
-xvlog -sv rtl/alu.sv rtl/regfile.sv rtl/control_unit.sv rtl/riscv_core.sv rtl/ram.sv rtl/framebuffer.sv rtl/io_controller.sv rtl/bus_interconnect.sv rtl/riscv_top.sv sim/live_cosim_tb.sv
-xelab -top live_cosim_tb -s snake_sim_v2 -debug all
+launch_game.bat
 ```
 
-Then double-click `launch_game.bat` (keep the launcher window open while playing; `buttons.txt` and `frame_screen.txt` are created automatically at runtime).
+What `launch_game.bat` does automatically:
+1. Locates AMD Vivado (`PATH`, `XILINX_VIVADO`, `C:\AMDDesignTools\*`, or `C:\Xilinx\Vivado\*`).
+2. Compiles `rtl/*.sv` and `sim/live_cosim_tb.sv` into `xsim.dir\snake_sim_v2` if not already built.
+3. Initializes `buttons.txt` and `frame_screen.txt`.
+4. Opens the `RISC-V Snake` display window (`sw\pixel_monitor.exe`) and starts Vivado Simulator with waveform tracking (`sim/live_waves.wcfg`).
 
-### B. Hardcoded Paths in Scripts (Left Untouched for Now)
-Several scripts still point to the original local paths and will fail if your folder path or Vivado version/location changes:
-
-1. **`launch_game.bat`**
-   - Hardcodes `C:\AMDDesignTools\2026.2\Vivado` (`PATH`, `XILINX_VIVADO`, `RDI_*`, and `xsim.bat`).
-   - Update those lines if Vivado is installed elsewhere or on a different version.
-2. **`create_vivado_project.tcl`**
-   - Hardcodes `c:/Users/Sourav/GitHub/32-bits/...` for `proj_dir` (`vivado_project/`), `rtl/*.sv`, and `sim/live_cosim_tb.sv`.
-   - Update to your cloned folder path before running `vivado -mode batch -source create_vivado_project.tcl`.
-3. **`build_bitstream.tcl`**
-   - Hardcodes `c:/Users/Sourav/GitHub/32-bits/...` for `rtl/*.sv`, `constraints/riscv_board.xdc`, and output `riscv_processor.bit`.
-   - Update before running `vivado -mode batch -source build_bitstream.tcl`.
-4. **`export_schematic.tcl`**
-   - Hardcodes `c:/Users/Sourav/GitHub/32-bits/...` for `rtl/*.sv` and output `processor_circuit.pdf`.
-   - Update before running `vivado -mode batch -source export_schematic.tcl`.
+**Controls:** Use `W`, `A`, `S`, `D` or the Arrow keys inside the `RISC-V Snake` window. After a wall or self-collision, press any direction key to restart.
 
 ---
 
-## 3. Rebuilding Software Outputs (Only If You Edit `sw/`)
+## 2. Run Automated Testbenches (Command Line)
 
-- **Rebuilding `sw/pixel_monitor.exe`** from `sw/pixel_monitor.cs` (from a Windows Developer Command Prompt or .NET Framework `csc.exe`):
+To run a testbench without the GUI (for example `sim/snake_game_tb.sv`), run these commands from the repository root:
+
+```bat
+xvlog -sv rtl/alu.sv rtl/regfile.sv rtl/control_unit.sv rtl/riscv_core.sv rtl/ram.sv rtl/framebuffer.sv rtl/io_controller.sv rtl/bus_interconnect.sv rtl/riscv_top.sv sim/snake_game_tb.sv
+xelab -top snake_game_tb -s snake_test
+xsim snake_test -R
+```
+
+Replace `sim/snake_game_tb.sv` and `snake_game_tb` with any other testbench in `sim/` (such as `phase3_tb`, `riscv_core_tb`, `alu_tb`, `regfile_tb`, `control_unit_tb`, or `screen_demo_tb`).
+
+---
+
+## 3. Vivado Project, Bitstream, and Schematic
+
+All Tcl scripts resolve paths relative to their own folder location, so no manual path edits are needed. Note that Vivado requires the folder path to have no apostrophes (`'`) or special characters. Run from the repository root:
+
+- **Create the full Vivado project** (places files in `vivado_project/`):
+  ```bat
+  vivado -mode batch -source create_vivado_project.tcl
+  ```
+- **Build the FPGA bitstream** (writes `riscv_processor.bit` for `xc7a35tcpg236-1`):
+  ```bat
+  vivado -mode batch -source build_bitstream.tcl
+  ```
+- **Export the RTL schematic** (writes `schematic.pdf`):
+  ```bat
+  vivado -mode batch -source export_schematic.tcl
+  ```
+
+You can also open `riscv_32bit.xpr` directly in Vivado to view or synthesize the RTL modules.
+
+---
+
+## 4. Rebuild Software Outputs (Optional)
+
+- **Rebuild the display monitor (`sw/pixel_monitor.exe`):**
+  Run from a Windows Developer Command Prompt or using `.NET Framework` `csc.exe`:
   ```bat
   csc.exe /target:winexe /out:sw\pixel_monitor.exe sw\pixel_monitor.cs
   ```
-- **Rebuilding `sw/snake.hex`** from `sw/snake.c` + `sw/start.s`:
-  - Requires a 32-bit RISC-V compiler targeting `rv32i` (no `M` or `C` extensions) linked with `sw/linker.ld` starting at `0x00000000`, converted into 32-bit ASCII hex words (one 8-hex-digit word per line) for `$readmemh("sw/snake.hex", mem)` in `rtl/ram.sv`.
+- **Rebuild the game machine code (`sw/snake.hex`):**
+  Compile `sw/snake.c` for `rv32i` without standard libraries (`-nostdlib`), link at address `0x00000000` with `sw/linker.ld`, and convert the binary into 32-bit ASCII hex words (one 8-digit hex word per line) loaded by `$readmemh("sw/snake.hex", mem)` in `rtl/ram.sv`.
+  - `sw/snake.c` includes its own `_start()` entry point jumping to `main_game()`.
+  - `sw/start.s` provides an alternate minimal startup routine calling `main()`.
+
+---
+
+## 5. Regenerate Circuit Board Files (Optional)
+
+To regenerate `pcb/riscv_retro_console.kicad_sch` and `pcb/riscv_retro_console.kicad_pcb` from Python:
+
+```bat
+python pcb/generate_pcb.py
+```
+
+Open `pcb/riscv_retro_console.kicad_pro` in KiCad 10 to inspect the layout, view 3D models, or re-export Gerber files to `pcb/gerbers/`.
