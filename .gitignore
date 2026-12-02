@@ -1,0 +1,49 @@
+# Vivado generated folders and project scratch
+.Xil/
+xsim.dir/
+vivado_project/
+rough/
+riscv_32bit.cache/
+riscv_32bit.hw/
+riscv_32bit.ip_user_files/
+riscv_32bit.sim/
+
+# KiCad empty config folder
+KiCad/
+
+# Large waveform databases (>100 MB exceeds GitHub limit)
+*.wdb
+
+# Vivado & simulator logs/journals/temp files
+*.log
+*.jou
+*.pb
+*.str
+clockInfo.txt
+vivado_featurestore.json
+tight_setup_hold_pins.txt
+
+# Live co-simulation runtime files
+buttons.txt
+frame.txt
+frame_screen.txt
+sw/buttons.txt
+
+# Backup files (including PRESENTATION_GUIDE.md.bak*)
+*.bak
+*.bak*
+
+# Intermediate RISC-V software build outputs (keep start.s, snake.c, linker.ld, snake.hex)
+*.o
+*.bc
+*.elf
+*.bin
+sw/snake.s
+sw/snake_monolithic.s
+
+# Keep compiled C# monitor so launch_game.bat works out of the box
+*.exe
+!sw/pixel_monitor.exe
+
+# Python cache
+__pycache__/

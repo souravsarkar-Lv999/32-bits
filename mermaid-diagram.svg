@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1061.08005 1351" width="1061.08005" height="1351" style="--bg:#FFFFFF;--fg:#1E293B;--line:#64748B;--muted:#475569;--surface:#F8FAFC;--border:#CBD5E1;background:var(--bg)">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');
+  text { font-family: 'Inter', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<g class="subgraph" data-id="CPU" data-label="32-Bit RISC-V Core (riscv_core.sv)">
+  <rect x="93.5" y="300.1" width="390.76725" height="725.9" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="93.5" y="300.1" width="390.76725" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="105.5" y="314.1" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">32-Bit RISC-V Core (riscv_core.sv)</text>
+</g>
+<g class="subgraph" data-id="SYSTEM_BUS" data-label="Bus Interconnect (bus_interconnect.sv)">
+  <rect x="519.78855" y="58" width="265.869" height="113.80000000000001" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="519.78855" y="58" width="265.869" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="531.78855" y="72" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">Bus Interconnect (bus_interconnect.sv)</text>
+</g>
+<g class="subgraph" data-id="PERIPHERALS" data-label="Memory &amp; Devices">
+  <rect x="216.65305000000004" y="1154.3" width="804.4269999999999" height="130.7" rx="0" ry="0" fill="var(--_group-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="216.65305000000004" y="1154.3" width="804.4269999999999" height="28" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="228.65305000000004" y="1168.3" font-size="12" font-weight="600" fill="var(--_text-sec)" dy="4.199999999999999">Memory &amp; Devices</text>
+</g>
+<polyline class="edge" data-from="PC" data-to="RAM" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Fetch Address" points="245.99900000000002,1010 245.99900000000002,1136.3 312.3383833333334,1136.3 312.3383833333334,1198.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="RAM" data-to="CTRL" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="32-bit Instruction" points="352.18105,1269 352.18105,1303 83.5,1303 83.5,282.1 210.1325,282.1 210.1325,344.1" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="ALU" data-to="BUS" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Math Result / Address" points="363.3879166666667,738.1000000000001 363.3879166666667,750.1000000000001 375.89750000000004,750.1000000000001 375.8975,1124.3 494.26725000000005,1124.3 494.26725000000005,213.8 380.1292250000001,213.8 380.1292250000001,40 652.72305,40 652.72305,102" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="BUS" data-to="RAM" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Store Data" points="629.33615,155.8 629.33615,1068 569.17925,1068 569.17925,1136.3 392.0237166666667,1136.3 392.0237166666667,1198.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="BUS" data-to="FB" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Pixel Write (0=Black, 1=White, 2=Red)" points="676.10995,155.8 676.10995,1068 700.63125,1068 700.63125,1136.3 627.38805,1136.3 627.38805,1198.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="BUS" data-to="IO" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Read Buttons (WSAD)" points="722.88375,155.8 722.88375,1068 912.491,1068 912.491,1136.3 894.07355,1136.3 894.07355,1198.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="BUS" data-to="RF" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Load Data" points="582.5623499999999,155.8 582.5623499999999,201.8 320.765,201.8 320.7649999999999,478.20000000000005 282.2208333333332,478.20000000000005 282.2208333333332,514.2" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="CTRL" data-to="RF" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Control Signals" points="176.58833333333334,397.90000000000003 176.5883333333333,478.20000000000005 215.1325,478.20000000000005 215.1325,514.2" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="CTRL" data-to="ALU" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Control Signals" points="243.67666666666668,397.90000000000003 243.67666666666668,409.90000000000003 418.30916666666667,409.90000000000003 418.30916666666667,648.3000000000001 389.60775,648.3000000000001 389.60775,684.3000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="RF" data-to="ALU" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Read Register 1 (rs1)" points="215.1325,568 215.1325,580 190.06666666666666,580 190.06666666666666,648.3000000000001 232.28875,648.3000000000001 232.28875,684.3000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="RF" data-to="ALU" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Read Register 2 (rs2)" points="282.2208333333333,568 282.2208333333333,580 307.2866666666667,580 307.2866666666667,648.3000000000001 310.94825000000003,648.3000000000001 310.94825000000003,684.3000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="ALU" data-to="BRANCH" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="258.5085833333333,738.1000000000001 258.5085833333333,750.1000000000001 245.999,750.1000000000001 245.999,786.1000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="BRANCH" data-to="PC" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Next Address" points="245.999,839.9000000000001 245.999,956.2" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="PC" data-to="RAM" data-label="Fetch Address">
+  <rect x="201.49900000000002" y="1075" width="88.33600000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="245.66700000000003" y="1090.15" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Fetch Address</text>
+</g>
+<g class="edge-label" data-from="RAM" data-to="CTRL" data-label="32-bit Instruction">
+  <rect x="36" y="1265.7" width="94.87000000000003" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="83.43500000000002" y="1280.8500000000001" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">32-bit Instruction</text>
+</g>
+<g class="edge-label" data-from="ALU" data-to="BUS" data-label="Math Result / Address">
+  <rect x="433.76725" y="220.8" width="120.41200000000003" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="493.97325" y="235.95000000000002" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Math Result / Address</text>
+</g>
+<g class="edge-label" data-from="BUS" data-to="RAM" data-label="Store Data">
+  <rect x="535.67925" y="1075" width="66.952" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="569.15525" y="1090.15" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Store Data</text>
+</g>
+<g class="edge-label" data-from="BUS" data-to="FB" data-label="Pixel Write (0=Black, 1=White, 2=Red)">
+  <rect x="606.63125" y="1075" width="187.53399999999996" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="700.39825" y="1090.15" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Pixel Write (0=Black, 1=White, 2=Red)</text>
+</g>
+<g class="edge-label" data-from="BUS" data-to="IO" data-label="Read Buttons (WSAD)">
+  <rect x="852.991" y="1075" width="118.036" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="912.009" y="1090.15" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Read Buttons (WSAD)</text>
+</g>
+<g class="edge-label" data-from="BUS" data-to="RF" data-label="Load Data">
+  <rect x="287.765" y="220.8" width="65.76400000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="320.647" y="235.95000000000002" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Load Data</text>
+</g>
+<g class="edge-label" data-from="CTRL" data-to="RF" data-label="Control Signals">
+  <rect x="131.5883333333333" y="440.9000000000001" width="89.52400000000003" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="176.35033333333334" y="456.05000000000007" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Control Signals</text>
+</g>
+<g class="edge-label" data-from="CTRL" data-to="ALU" data-label="Control Signals">
+  <rect x="373.3091666666666" y="525.95" width="89.52400000000003" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="418.0711666666666" y="541.1" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Control Signals</text>
+</g>
+<g class="edge-label" data-from="RF" data-to="ALU" data-label="Read Register 1 (rs1)">
+  <rect x="135.06666666666666" y="611.0000000000001" width="109.72000000000003" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="189.92666666666668" y="626.1500000000001" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Read Register 1 (rs1)</text>
+</g>
+<g class="edge-label" data-from="RF" data-to="ALU" data-label="Read Register 2 (rs2)">
+  <rect x="248.7866666666667" y="611.0000000000001" width="116.84800000000004" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="307.2106666666667" y="626.1500000000001" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Read Register 2 (rs2)</text>
+</g>
+<g class="edge-label" data-from="BRANCH" data-to="PC" data-label="Next Address">
+  <rect x="204.499" y="882.9000000000001" width="82.396" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="245.697" y="898.0500000000001" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Next Address</text>
+</g>
+<g class="node" data-id="PC" data-label="Program Counter (PC)
+Holds current instruction address" data-shape="rectangle">
+  <rect x="126.1005" y="956.2" width="239.797" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="245.999" y="983.1" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="245.999" dy="-3.9000000000000012">Program Counter (PC)</tspan><tspan x="245.999" dy="16.900000000000002">Holds current instruction address</tspan></text>
+</g>
+<g class="node" data-id="CTRL" data-label="Control Unit
+Decodes 32-bit instructions" data-shape="rectangle">
+  <rect x="109.5" y="344.1" width="201.265" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="210.1325" y="371" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="210.1325" dy="-3.9000000000000012">Control Unit</tspan><tspan x="210.1325" dy="16.900000000000002">Decodes 32-bit instructions</tspan></text>
+</g>
+<g class="node" data-id="RF" data-label="Register File (32 Registers)
+x0 (Zero) to x31" data-shape="rectangle">
+  <rect x="148.04416666666668" y="514.2" width="201.26499999999993" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="248.67666666666665" y="541.1" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="248.67666666666665" dy="-3.9000000000000012">Register File (32 Registers)</tspan><tspan x="248.67666666666665" dy="16.900000000000002">x0 (Zero) to x31</tspan></text>
+</g>
+<g class="node" data-id="ALU" data-label="ALU (Calculator)
+ADD, SUB, SLL, SLT, XOR, SRL, SRA, OR, AND" data-shape="rectangle">
+  <rect x="153.62925" y="684.3000000000001" width="314.638" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="310.94825000000003" y="711.2" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="310.94825000000003" dy="-3.9000000000000012">ALU (Calculator)</tspan><tspan x="310.94825000000003" dy="16.900000000000002">ADD, SUB, SLL, SLT, XOR, SRL, SRA, OR, AND</tspan></text>
+</g>
+<g class="node" data-id="BRANCH" data-label="Branch &amp; Jump Logic
+BEQ, BNE, BLT, BGE, JAL, JALR" data-shape="rectangle">
+  <rect x="127.58250000000004" y="786.1000000000001" width="236.8329999999999" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="245.999" y="813.0000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="245.999" dy="-3.9000000000000012">Branch &amp; Jump Logic</tspan><tspan x="245.999" dy="16.900000000000002">BEQ, BNE, BLT, BGE, JAL, JALR</tspan></text>
+</g>
+<g class="node" data-id="BUS" data-label="Memory Address Router
+Directs data to the correct device" data-shape="rectangle">
+  <rect x="535.78855" y="102" width="233.869" height="53.800000000000004" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="652.72305" y="128.9" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="652.72305" dy="-3.9000000000000012">Memory Address Router</tspan><tspan x="652.72305" dy="16.900000000000002">Directs data to the correct device</tspan></text>
+</g>
+<g class="node" data-id="RAM" data-label="16 KB RAM (ram.sv)
+Stores instructions and game data
+(0x0000_0000 - 0x0000_3FFF)" data-shape="rectangle">
+  <rect x="232.65305000000004" y="1198.3" width="239.056" height="70.7" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="352.18105" y="1233.6499999999999" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="352.18105" dy="-12.350000000000001">16 KB RAM (ram.sv)</tspan><tspan x="352.18105" dy="16.900000000000002">Stores instructions and game data</tspan><tspan x="352.18105" dy="16.900000000000002">(0x0000_0000 - 0x0000_3FFF)</tspan></text>
+</g>
+<g class="node" data-id="FB" data-label="Screen Framebuffer (framebuffer.sv)
+64 x 32 Pixel Display
+(0x8000_0000)" data-shape="rectangle">
+  <rect x="499.70905000000005" y="1198.3" width="255.35799999999995" height="70.7" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="627.38805" y="1233.6499999999999" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="627.38805" dy="-12.350000000000001">Screen Framebuffer (framebuffer.sv)</tspan><tspan x="627.38805" dy="16.900000000000002">64 x 32 Pixel Display</tspan><tspan x="627.38805" dy="16.900000000000002">(0x8000_0000)</tspan></text>
+</g>
+<g class="node" data-id="IO" data-label="I/O Controller (io_controller.sv)
+W, S, A, D Button Registers
+(0x9000_0000)" data-shape="rectangle">
+  <rect x="783.06705" y="1198.3" width="222.01299999999995" height="70.7" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="894.07355" y="1233.6499999999999" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)"><tspan x="894.07355" dy="-12.350000000000001">I/O Controller (io_controller.sv)</tspan><tspan x="894.07355" dy="16.900000000000002">W, S, A, D Button Registers</tspan><tspan x="894.07355" dy="16.900000000000002">(0x9000_0000)</tspan></text>
+</g>
+</svg>

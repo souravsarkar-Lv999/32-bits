@@ -1,0 +1,5 @@
+Our Goad - 
+1) make the architecture with vivado
+2) make a pcb
+3) make the GUI software with vitis
+4) Make snake game 

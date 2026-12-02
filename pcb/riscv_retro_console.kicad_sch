@@ -1,0 +1,94 @@
+(kicad_sch
+	(version 20231120)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "9ed3164a-1510-4737-9f34-a69e7a606a2a")
+	(paper "A4")
+	(title_block
+		(title "32-Bit RISC-V Retro Handheld Console")
+		(date "2026-11-17")
+		(rev "v2.0")
+		(company "Retro Hardware Systems")
+		(comment 1 "Handheld System for Artix-7 FPGA Core")
+		(comment 2 "Integrated 2.8\" IPS Screen, 4-Direction D-Pad & USB-C Power")
+	)
+	(lib_symbols
+	)
+	(wire
+		(pts
+			(xy 30 40)
+			(xy 50 40)
+		)
+		(stroke (width 0) (type default))
+		(uuid "5416b077-431c-495b-978e-8e65d3015838")
+	)
+	(text "POWER SUPPLY (5V to 3.3V LDO)"
+		(at 30 35 0)
+		(effects
+			(font (size 2 2) (bold yes))
+			(justify left)
+		)
+		(uuid "d15c9f30-3517-43c2-8da2-fff22d832c18")
+	)
+	(text "USB-C 5V IN --> [SW_PWR] --> [AMS1117-3.3V] --> +3.3V System Bus"
+		(at 30 45 0)
+		(effects
+			(font (size 1.5 1.5))
+			(justify left)
+		)
+		(uuid "22842ebf-5e28-4aeb-8fdb-ea55b2d96e97")
+	)
+	(text "D-PAD CONTROLS (Active High with 10k Pull-down Resistors)"
+		(at 30 65 0)
+		(effects
+			(font (size 2 2) (bold yes))
+			(justify left)
+		)
+		(uuid "5285f3e8-95df-4bd5-b54c-62aedafa08f5")
+	)
+	(text "SW1: UP    (FPGA Pin T18)    SW2: DOWN  (FPGA Pin U17)\nSW3: LEFT  (FPGA Pin W19)    SW4: RIGHT (FPGA Pin T17)\nSW5: RESET (FPGA Pin U18)"
+		(at 30 75 0)
+		(effects
+			(font (size 1.5 1.5))
+			(justify left)
+		)
+		(uuid "ff7757f8-b67d-4a1a-adef-6473aaa4fff1")
+	)
+	(text "BUILT-IN 2.8\" IPS COLOR DISPLAY (ST7789 / ILI9341 320x240)"
+		(at 30 95 0)
+		(effects
+			(font (size 2 2) (bold yes))
+			(justify left)
+		)
+		(uuid "f4a9f390-fda5-4d2d-a9c9-c4aae2fa79fd")
+	)
+	(text "Pin 1: GND            Pin 2: VCC (3.3V)\nPin 3: SCL / SCK      Pin 4: SDA / MOSI\nPin 5: RES / RESET    Pin 6: DC / Data-Command\nPin 7: CS / Chip Sel  Pin 8: BLK (Backlight 3.3V)"
+		(at 30 107 0)
+		(effects
+			(font (size 1.5 1.5))
+			(justify left)
+		)
+		(uuid "c844115f-aa2d-4f01-b4ff-c9d1dd5382dd")
+	)
+	(text "ARTIX-7 FPGA CORE MODULE CARRIER (Dual 2x16 2.54mm Headers J1 & J2)"
+		(at 30 130 0)
+		(effects
+			(font (size 2 2) (bold yes))
+			(justify left)
+		)
+		(uuid "ec6bc15f-a97b-40f8-baca-9164d10fd35a")
+	)
+	(text "Compatible with QMTECH Artix-7 XC7A35T Core Board or standard FPGA module.\nCarries master 100MHz clock, 3.3V IO lines to buttons, and high-speed display bus."
+		(at 30 140 0)
+		(effects
+			(font (size 1.5 1.5))
+			(justify left)
+		)
+		(uuid "dbd191ad-71e0-4846-b592-24ecafbb775b")
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+)
